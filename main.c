@@ -3,21 +3,11 @@
 #include <stdlib.h>
 #include <stdint.h>
 #include <unistd.h>
-/*
-void progress_bar(int seconds) {
-    int width = 50;
-    for (int i = 0; i <= width; i++) {
-        printf("\r[");
-        for (int j = 0; j < i; j++) printf("#");
-        for (int j = i; j < width; j++) printf(" ");
-        printf("] %d%% \n", (i * 100) / width);
-        fflush(stdout);
-        usleep((seconds * 1000000) / width);
-    }
-    printf("\n");
-}
-*/
+
 void progress_bar(const char *label, int seconds) {
+    char cmd[256];
+    snprintf(cmd, sizeof(cmd), "notify-send 'start of %s time'", label);
+    system(cmd);
     int width = 40;
     time_t start = time(NULL);
 
@@ -39,6 +29,8 @@ void progress_bar(const char *label, int seconds) {
         if (elapsed >= seconds) break;
         sleep(1);
     }
+    snprintf(cmd, sizeof(cmd), "notify-send 'end of %s time'", label);
+    system(cmd);
     printf("\n");
 }
 int main(int argc, char *argv[]) {
